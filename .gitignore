@@ -1,0 +1,26 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Windows
+Thumbs.db
+
+# Unity (Tarea_individual_3 is pre-built, but ignore source artifacts just in case)
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Ll]ogs/
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+ Assets/AssetStoreTools*

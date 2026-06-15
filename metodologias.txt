@@ -1,0 +1,46 @@
+METODOLOGÍAS APLICADAS
+
+--- Tarea_individual_1 (Clasificador de texturas) ---
+
+1. Aprendizaje supervisado
+   El usuario etiqueta manualmente regiones de la imagen asignándoles un
+   nombre de textura (ej: césped, tierra). Estas muestras etiquetadas
+   constituyen el conjunto de entrenamiento.
+
+2. Ventaneo (Sliding Window)
+   La imagen se divide en bloques de tamaño fijo (ventana, por defecto 10×10).
+   Cada bloque se clasifica individualmente.
+
+3. Promediado por ventana
+   Los canales R, G, B de todos los píxeles dentro de una ventana se promedian
+   para obtener un único vector RGB representativo del bloque.
+
+4. Vecino más cercano (1-NN) con distancia euclidiana
+   Cada bloque se asigna a la textura aprendida cuyo vector RGB promedio esté
+   más cercano según la distancia euclidiana en el espacio de color RGB:
+     d = sqrt((R1-R2)^2 + (G1-G2)^2 + (B1-B2)^2)
+
+5. Mapeo a colores discretos para visualización
+   Cada clase de textura se representa con un color fijo predefinido
+   (Rojo, Verde, Azul, Amarillo, etc.) para mostrar el resultado.
+
+--- Tarea_individual_2 (Filtro de suavizado) ---
+
+1. Filtro de media (Mean Filter / Box Blur)
+   Cada píxel se reemplaza por el promedio de los píxeles en una vecindad
+   cuadrada de tamaño N×N (N impar, configurable de 3 a 15).
+
+2. Convolución con kernel uniforme
+   Es equivalente a convolucionar la imagen con un kernel donde todos los
+   pesos son 1/(N^2). No hay ponderación diferencial — todos los vecinos
+   contribuyen por igual.
+
+3. Replicación de bordes (Edge Padding por Clamp)
+   Los píxeles cerca de los bordes se manejan con Math.Clamp, que replica
+   el valor del píxel en el borde más cercano (clamp-to-edge). Esto evita
+   reducir la dimensión de la imagen o introducir bordes negros.
+
+4. Filtro separable (implícito conceptualmente)
+   Aunque la implementación usa dos bucles anidados (O(N^2) por píxel),
+   conceptualmente es un filtro separable, pero no está optimizado como tal
+   en esta implementación.
